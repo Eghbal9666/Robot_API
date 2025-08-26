@@ -1,0 +1,730 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<robot generator="Robot 7.3.2 (Python 3.13.5 on win32)" generated="2025-08-26T10:35:01.600550" rpa="false" schemaversion="5">
+<suite id="s1" name="Herokuapp" source="C:\Users\Pouneh\Desktop\RF\tests\api\herokuapp.robot">
+<test id="s1-t1" name="Get Booking Ids" line="12">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:35:02.065231" level="INFO">${End_Point} = /booking</msg>
+<var>${End_Point}</var>
+<arg>/booking</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:35:02.065056" elapsed="0.000211"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:35:02.066509" level="INFO">Creating Session using : alias=GetIds, url=https://restful-booker.herokuapp.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>GetIds</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:35:02.066018" elapsed="0.000910"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:35:23.162453" level="WARN">Retrying (RetryAdapter(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF4366A270&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)')': /booking</msg>
+<msg time="2025-08-26T10:35:44.391779" level="WARN">Retrying (RetryAdapter(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF436379D0&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)')': /booking</msg>
+<msg time="2025-08-26T10:36:05.821938" level="WARN">Retrying (RetryAdapter(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF43637C50&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)')': /booking</msg>
+<msg time="2025-08-26T10:36:26.971700" level="FAIL">ConnectTimeout: HTTPSConnectionPool(host='restful-booker.herokuapp.com', port=443): Max retries exceeded with url: /booking (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF43637D90&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)'))</msg>
+<var>${response}</var>
+<arg>GetIds</arg>
+<arg>${End_Point}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="FAIL" start="2025-08-26T10:35:02.067228" elapsed="84.937959">ConnectTimeout: HTTPSConnectionPool(host='restful-booker.herokuapp.com', port=443): Max retries exceeded with url: /booking (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF43637D90&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)'))</status>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.005892" elapsed="0.000040"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.headers}[Server]</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.006301" elapsed="0.000026"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.headers}[Content-Length]</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.006607" elapsed="0.000024"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.headers}[X-Powered-By]</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.006913" elapsed="0.000024"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>${response.headers}[Via]</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.007214" elapsed="0.000024"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<var>${contet_Type}</var>
+<arg>${response.headers}[Content-Type]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.007517" elapsed="0.000023"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>application/json; charset=utf-8</arg>
+<arg>${contet_Type}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="NOT RUN" start="2025-08-26T10:36:27.007828" elapsed="0.000023"/>
+</kw>
+<doc>gives all reservasion's Id informations</doc>
+<tag>getIds</tag>
+<status status="FAIL" start="2025-08-26T10:35:02.064117" elapsed="84.944133">ConnectTimeout: HTTPSConnectionPool(host='restful-booker.herokuapp.com', port=443): Max retries exceeded with url: /booking (Caused by ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF43637D90&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)'))</status>
+</test>
+<test id="s1-t2" name="Create Booking" line="28">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:27.010145" level="INFO">${End_Point} = /booking</msg>
+<var>${End_Point}</var>
+<arg>/booking</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:27.009963" elapsed="0.000264"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:27.010719" level="INFO">${DicBooking} = {'checkin': '2023-09-06', 'checkout': '2024-09-30'}</msg>
+<var>${DicBooking}</var>
+<arg>checkin=2023-09-06</arg>
+<arg>checkout=2024-09-30</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:27.010499" elapsed="0.000247"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:27.011478" level="INFO">${BodyDic} = {'firstname': 'bouneh', 'lastname': 'ghajar', 'totalprice': '2000', 'depositpaid': 'True', 'bookingdates': {'checkin': '2023-09-06', 'checkout': '2024-09-30'}, 'additionalneeds': 'WIFI'}</msg>
+<var>${BodyDic}</var>
+<arg>firstname=bouneh</arg>
+<arg>lastname=ghajar</arg>
+<arg>totalprice=2000</arg>
+<arg>depositpaid=True</arg>
+<arg>bookingdates=${DicBooking}</arg>
+<arg>additionalneeds=WIFI</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:27.011196" elapsed="0.000310"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:27.012056" level="INFO">Creating Session using : alias=CreateBooking, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>CreateBooking</arg>
+<arg>${BASE_URL}</arg>
+<arg>${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:27.011797" elapsed="0.000414"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:28.060359" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/booking 
+ path_url=/booking 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '186'} 
+ body=b'{"firstname": "bouneh", "lastname": "ghajar", "totalprice": "2000", "depositpaid": "True", "bookingdates": {"checkin": "2023-09-06", "checkout": "2024-09-30"}, "additionalneeds": "WIFI"}' 
+ </msg>
+<msg time="2025-08-26T10:36:28.060608" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/booking 
+ status=200, reason=OK 
+ headers={'Content-Length': '197', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:28 GMT', 'Etag': 'W/"c5-7ZH4f6t2tgVCbtsCahKfy2yjz50"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=S%2FAWJOGSrPOlkGGCmtl4eh99IE%2FfHB%2F0%2FgzZTVYc2T0%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191988"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=S%2FAWJOGSrPOlkGGCmtl4eh99IE%2FfHB%2F0%2FgzZTVYc2T0%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191988"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"bookingid":2405,"booking":{"firstname":"bouneh","lastname":"ghajar","totalprice":2000,"depositpaid":true,"bookingdates":{"checkin":"2023-09-06","checkout":"2024-09-30"},"additionalneeds":"WIFI"}} 
+ </msg>
+<msg time="2025-08-26T10:36:28.061133" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>CreateBooking</arg>
+<arg>${End_Point}</arg>
+<arg>json=${BodyDic}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:27.012566" elapsed="1.048623"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.061855" elapsed="0.000365"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.063568" level="INFO">${ID} = 2405</msg>
+<var>${ID}</var>
+<arg>${response.json()}[bookingid]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.062637" elapsed="0.000978"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.064439" level="INFO">${ID} = 2405</msg>
+<arg>${ID}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.064149" elapsed="0.000353"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>BOOKING_ID:${ID}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.065020" elapsed="0.000584"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.066844" level="INFO">${firstname} = bouneh</msg>
+<var>${firstname}</var>
+<arg>${response.json()}[booking][firstname]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.066030" elapsed="0.000852"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>FIRST_NAME:${firstname}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.067343" elapsed="0.000532"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.069007" level="INFO">${checkout} = 2024-09-30</msg>
+<var>${checkout}</var>
+<arg>${response.json()}[booking][bookingdates][checkout]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.068180" elapsed="0.000876"/>
+</kw>
+<kw name="Log To Console" owner="BuiltIn">
+<arg>CHECKOUT:${checkout}</arg>
+<doc>Logs the given message to the console.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.069349" elapsed="0.000389"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.070562" level="INFO">${FIRST_NAME} = bouneh</msg>
+<var>${FIRST_NAME}</var>
+<arg>${response.json()}[booking][firstname]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.070021" elapsed="0.000571"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.071413" level="INFO">${LAST_NAME} = ghajar</msg>
+<var>${LAST_NAME}</var>
+<arg>${response.json()}[booking][lastname]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.070968" elapsed="0.000471"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.072275" level="INFO">${TOTAL_PRICE} = 2000</msg>
+<var>${TOTAL_PRICE}</var>
+<arg>${response.json()}[booking][totalprice]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.071844" elapsed="0.000456"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.073088" level="INFO">${DEPOSIT_PAID} = True</msg>
+<var>${DEPOSIT_PAID}</var>
+<arg>${response.json()}[booking][depositpaid]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.072673" elapsed="0.000438"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.074132" level="INFO">${ADDITIONALneeds} = WIFI</msg>
+<var>${ADDITIONALneeds}</var>
+<arg>${response.json()}[booking][additionalneeds]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.073710" elapsed="0.000446"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.074956" level="INFO">${CHECKIN} = 2023-09-06</msg>
+<var>${CHECKIN}</var>
+<arg>${response.json()}[booking][bookingdates][checkin]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.074421" elapsed="0.000568"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.076182" level="INFO">${CHECKOUT} = 2024-09-30</msg>
+<var>${CHECKOUT}</var>
+<arg>${response.json()}[booking][bookingdates][checkout]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.075356" elapsed="0.000873"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${FIRST_NAME}</arg>
+<arg>${BodyDic}[firstname]</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.077074" elapsed="0.000267"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${LAST_NAME}</arg>
+<arg>${BodyDic}[lastname]</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.077663" elapsed="0.000181"/>
+</kw>
+<kw name="Should Be Equal As Integers" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.078253" level="INFO">Argument types are:
+&lt;class 'int'&gt;
+&lt;class 'str'&gt;</msg>
+<arg>${TOTAL_PRICE}</arg>
+<arg>${BodyDic}[totalprice]</arg>
+<doc>Fails if objects are unequal after converting them to integers.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.078110" elapsed="0.000207"/>
+</kw>
+<kw name="Convert To Boolean" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.078760" level="INFO">${bln_dic_depo} = True</msg>
+<var>${bln_dic_depo}</var>
+<arg>${BodyDic}[depositpaid]</arg>
+<doc>Converts the given item to Boolean true or false.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.078594" elapsed="0.000189"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${DEPOSIT_PAID}</arg>
+<arg>${bln_dic_depo}</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.078948" elapsed="0.000657"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${ADDITIONALneeds}</arg>
+<arg>${BodyDic}[additionalneeds]</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.081303" elapsed="0.000324"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${CHECKIN}</arg>
+<arg>${BodyDic}[bookingdates][checkin]</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.081861" elapsed="0.000249"/>
+</kw>
+<kw name="Should Be Equal" owner="BuiltIn">
+<arg>${CHECKOUT}</arg>
+<arg>${BodyDic}[bookingdates][checkout]</arg>
+<doc>Fails if the given objects are unequal.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.082556" elapsed="0.000185"/>
+</kw>
+<doc>Creates a new booking in the API</doc>
+<tag>createbooking</tag>
+<status status="PASS" start="2025-08-26T10:36:27.009472" elapsed="1.073670"/>
+</test>
+<test id="s1-t3" name="Get Booking With Id" line="70">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.084752" level="INFO">${End_Point} = /Booking/2405</msg>
+<var>${End_Point}</var>
+<arg>/Booking/${ID}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.084593" elapsed="0.000185"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:28.085321" level="INFO">Creating Session using : alias=GetIdInfo, url=https://restful-booker.herokuapp.com, headers={},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>GetIdInfo</arg>
+<arg>${BASE_URL}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:28.085135" elapsed="0.000551"/>
+</kw>
+<kw name="GET On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:28.865209" level="INFO">GET Request : url=https://restful-booker.herokuapp.com/Booking/2405 
+ path_url=/Booking/2405 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive'} 
+ body=None 
+ </msg>
+<msg time="2025-08-26T10:36:28.865358" level="INFO">GET Response : url=https://restful-booker.herokuapp.com/Booking/2405 
+ status=200, reason=OK 
+ headers={'Content-Length': '168', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:29 GMT', 'Etag': 'W/"a8-MVFNZQ3MpzQ1lK5FmqclGMZHJKA"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=43HsW6rZLgQ5FigDjSv%2BxERvEY9CUmrDrWHi2nSj7oI%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191989"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=43HsW6rZLgQ5FigDjSv%2BxERvEY9CUmrDrWHi2nSj7oI%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191989"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"firstname":"bouneh","lastname":"ghajar","totalprice":2000,"depositpaid":true,"bookingdates":{"checkin":"2023-09-06","checkout":"2024-09-30"},"additionalneeds":"WIFI"} 
+ </msg>
+<msg time="2025-08-26T10:36:28.865633" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>GetIdInfo</arg>
+<arg>${End_Point}</arg>
+<doc>Sends a GET request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.086027" elapsed="0.779668"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.866397" elapsed="0.000244"/>
+</kw>
+<doc>gets any reservasion information with specific id</doc>
+<tag>getbooking</tag>
+<status status="PASS" start="2025-08-26T10:36:28.084223" elapsed="0.782764"/>
+</test>
+<test id="s1-t4" name="UpdateBooking" line="86">
+<kw name="Create Token" type="SETUP">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.869714" level="INFO">${End_Point} = /auth</msg>
+<var>${End_Point}</var>
+<arg>/auth</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.869517" elapsed="0.000236"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:28.870183" level="INFO">${BODY} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${BODY}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.869937" elapsed="0.000271"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:28.870530" level="INFO">Creating Session using : alias=Token, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>Token</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:28.870301" elapsed="0.000356"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:29.682198" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': '*/*', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Content-Length': '48'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2025-08-26T10:36:29.682382" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:29 GMT', 'Etag': 'W/"1b-9mYUtEI8/fPCwQtGtwjvyNgko8U"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=43HsW6rZLgQ5FigDjSv%2BxERvEY9CUmrDrWHi2nSj7oI%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191989"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=43HsW6rZLgQ5FigDjSv%2BxERvEY9CUmrDrWHi2nSj7oI%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191989"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"40472e96cfd9d07"} 
+ </msg>
+<msg time="2025-08-26T10:36:29.682609" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Token</arg>
+<arg>${End_Point}</arg>
+<arg>json=${BODY}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:28.870744" elapsed="0.811912"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.682968" elapsed="0.000509"/>
+</kw>
+<kw name="Request Should Be Successful" owner="RequestsLibrary">
+<doc>Fails if response status code is a client or server error (4xx, 5xx).</doc>
+<status status="PASS" start="2025-08-26T10:36:29.683779" elapsed="0.000244"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:29.685422" level="INFO">${Token} = 40472e96cfd9d07</msg>
+<var>${Token}</var>
+<arg>${response.json()}[token]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.684263" elapsed="0.001225"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:29.686079" level="INFO">${Token} = 40472e96cfd9d07</msg>
+<arg>${Token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.685777" elapsed="0.000367"/>
+</kw>
+<doc>Token is needed for all post requests so use as a KEY WORD</doc>
+<status status="PASS" start="2025-08-26T10:36:28.869140" elapsed="0.817109"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:29.687348" level="INFO">${End_Point} = /booking/2405</msg>
+<var>${End_Point}</var>
+<arg>/booking/${ID}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.686959" elapsed="0.000452"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${Headers}</arg>
+<arg>Accept=application/json</arg>
+<arg>Cookie=token=${Token}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.687806" elapsed="0.000386"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:29.689265" level="INFO">${DicBooking} = {'checkin': '2018-01-01', 'checkout': '2026-01-01'}</msg>
+<var>${DicBooking}</var>
+<arg>checkin=2018-01-01</arg>
+<arg>checkout=2026-01-01</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.688900" elapsed="0.000433"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:29.690307" level="INFO">${Body} = {'firstname': 'dardood', 'lastname': 'doody', 'totalprice': '111', 'depositpaid': 'true', 'bookingdates': {'checkin': '2018-01-01', 'checkout': '2026-01-01'}, 'additionalneeds': 'Lunch,wifi'}</msg>
+<var>${Body}</var>
+<arg>firstname=dardood</arg>
+<arg>lastname=doody</arg>
+<arg>totalprice=111</arg>
+<arg>depositpaid=true</arg>
+<arg>bookingdates=${DicBooking}</arg>
+<arg>additionalneeds=Lunch,wifi</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.689845" elapsed="0.000687"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:29.691517" level="INFO">Creating Session using : alias=UpdateBooking, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'Cookie': 'token=40472e96cfd9d07'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>UpdateBooking</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:29.691026" elapsed="0.000726"/>
+</kw>
+<kw name="PUT On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:30.503845" level="INFO">PUT Request : url=https://restful-booker.herokuapp.com/booking/2405 
+ path_url=/booking/2405 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'token=40472e96cfd9d07', 'Content-Length': '191'} 
+ body=b'{"firstname": "dardood", "lastname": "doody", "totalprice": "111", "depositpaid": "true", "bookingdates": {"checkin": "2018-01-01", "checkout": "2026-01-01"}, "additionalneeds": "Lunch,wifi"}' 
+ </msg>
+<msg time="2025-08-26T10:36:30.504021" level="INFO">PUT Response : url=https://restful-booker.herokuapp.com/booking/2405 
+ status=200, reason=OK 
+ headers={'Content-Length': '173', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:30 GMT', 'Etag': 'W/"ad-ZqJGifH7E7LWyFAmoGZ7U9GEZ2Y"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=grEfm6PJlwI3DyNDEVlnYhYPZW9m%2FQvToGG8Eoht1Vc%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191990"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=grEfm6PJlwI3DyNDEVlnYhYPZW9m%2FQvToGG8Eoht1Vc%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191990"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"firstname":"dardood","lastname":"doody","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2026-01-01"},"additionalneeds":"Lunch,wifi"} 
+ </msg>
+<msg time="2025-08-26T10:36:30.504251" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>UpdateBooking</arg>
+<arg>${End_Point}</arg>
+<arg>json=${Body}</arg>
+<doc>Sends a PUT request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:29.692254" elapsed="0.812043"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:30.504744" elapsed="0.000262"/>
+</kw>
+<doc>Updates a current booking</doc>
+<status status="PASS" start="2025-08-26T10:36:28.868347" elapsed="1.636943"/>
+</test>
+<test id="s1-t5" name="PartialUpdateBooking" line="99">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:30.508257" level="INFO">${End_Point} = /booking/2405</msg>
+<var>${End_Point}</var>
+<arg>/booking/${ID}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:30.507956" elapsed="0.000349"/>
+</kw>
+<kw name="Create And Return Token">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:30.509171" level="INFO">${End_Point} = /auth</msg>
+<var>${End_Point}</var>
+<arg>/auth</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:30.509047" elapsed="0.000151"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:30.509449" level="INFO">${BODY} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${BODY}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:30.509294" elapsed="0.000178"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:30.509765" level="INFO">Creating Session using : alias=Token, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'Cookie': 'token=40472e96cfd9d07'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>Token</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:30.509556" elapsed="0.000388"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:31.285035" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'token=40472e96cfd9d07', 'Content-Length': '48'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2025-08-26T10:36:31.285306" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:31 GMT', 'Etag': 'W/"1b-lwbeKKtq4f2qPLFJtUGjDeSE9qs"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=sPYo3b0OM0OiP6txUyjq06jt5XhGkOrKPhmWtVXYSxE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191991"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=sPYo3b0OM0OiP6txUyjq06jt5XhGkOrKPhmWtVXYSxE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191991"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"60e2d09e09bd6ff"} 
+ </msg>
+<msg time="2025-08-26T10:36:31.285670" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Token</arg>
+<arg>${End_Point}</arg>
+<arg>json=${BODY}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:30.510052" elapsed="0.775691"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:31.286119" elapsed="0.000348"/>
+</kw>
+<kw name="Request Should Be Successful" owner="RequestsLibrary">
+<doc>Fails if response status code is a client or server error (4xx, 5xx).</doc>
+<status status="PASS" start="2025-08-26T10:36:31.286707" elapsed="0.000202"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:31.288592" level="INFO">${Tokenken} = 60e2d09e09bd6ff</msg>
+<var>${Tokenken}</var>
+<arg>${response.json()}[token]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:31.287237" elapsed="0.001437"/>
+</kw>
+<return>
+<value>${Tokenken}</value>
+<status status="PASS" start="2025-08-26T10:36:31.288815" elapsed="0.000159"/>
+</return>
+<msg time="2025-08-26T10:36:31.289260" level="INFO">${Anew-Token} = 60e2d09e09bd6ff</msg>
+<var>${Anew-Token}</var>
+<doc>produce a new token and return</doc>
+<status status="PASS" start="2025-08-26T10:36:30.508768" elapsed="0.780656"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${Headers}</arg>
+<arg>Accept=application/json</arg>
+<arg>Cookie=token=${Anew-Token}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-08-26T10:36:31.289909" elapsed="0.000588"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:31.291588" level="INFO">${Body} = {'firstname': 'karla', 'lastname': 'Berta', 'additionalneeds': 'Lunch,wifi,car'}</msg>
+<var>${Body}</var>
+<arg>firstname=karla</arg>
+<arg>lastname=Berta</arg>
+<arg>additionalneeds=Lunch,wifi,car</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:31.291188" elapsed="0.000451"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:31.292656" level="INFO">Creating Session using : alias=PatchBooking, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'Cookie': 'token=60e2d09e09bd6ff'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>PatchBooking</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:31.292193" elapsed="0.000690"/>
+</kw>
+<kw name="PATCH On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:32.139139" level="INFO">PATCH Request : url=https://restful-booker.herokuapp.com/booking/2405 
+ path_url=/booking/2405 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'token=60e2d09e09bd6ff', 'Content-Length': '80'} 
+ body=b'{"firstname": "karla", "lastname": "Berta", "additionalneeds": "Lunch,wifi,car"}' 
+ </msg>
+<msg time="2025-08-26T10:36:32.139337" level="INFO">PATCH Response : url=https://restful-booker.herokuapp.com/booking/2405 
+ status=200, reason=OK 
+ headers={'Content-Length': '175', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:32 GMT', 'Etag': 'W/"af-Y5+QlnVbLaSTPmHZhEvAsSdQFlA"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=FlXAzze6EEhQJbvT51BXykcsCpjriVa1oxdL%2F08PsIE%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191992"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=FlXAzze6EEhQJbvT51BXykcsCpjriVa1oxdL%2F08PsIE%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191992"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"firstname":"karla","lastname":"Berta","totalprice":111,"depositpaid":true,"bookingdates":{"checkin":"2018-01-01","checkout":"2026-01-01"},"additionalneeds":"Lunch,wifi,car"} 
+ </msg>
+<msg time="2025-08-26T10:36:32.139609" level="INFO">${res} = &lt;Response [200]&gt;</msg>
+<var>${res}</var>
+<arg>PatchBooking</arg>
+<arg>${End_Point}</arg>
+<arg>json=${Body}</arg>
+<doc>Sends a PATCH request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:31.293455" elapsed="0.846206"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.140355" elapsed="0.000472"/>
+</kw>
+<doc>Updates a current booking with a partial payload</doc>
+<status status="PASS" start="2025-08-26T10:36:30.507228" elapsed="1.634077"/>
+</test>
+<test id="s1-t6" name="DeleteBooking" line="109">
+<kw name="Create Token" type="SETUP">
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:32.143895" level="INFO">${End_Point} = /auth</msg>
+<var>${End_Point}</var>
+<arg>/auth</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.143619" elapsed="0.000335"/>
+</kw>
+<kw name="Create Dictionary" owner="BuiltIn">
+<msg time="2025-08-26T10:36:32.144528" level="INFO">${BODY} = {'username': 'admin', 'password': 'password123'}</msg>
+<var>${BODY}</var>
+<arg>username=admin</arg>
+<arg>password=password123</arg>
+<doc>Creates and returns a dictionary based on the given ``items``.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.144181" elapsed="0.000395"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:32.145251" level="INFO">Creating Session using : alias=Token, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'Cookie': 'token=60e2d09e09bd6ff'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>Token</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:32.144811" elapsed="0.000648"/>
+</kw>
+<kw name="POST On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:32.958780" level="INFO">POST Request : url=https://restful-booker.herokuapp.com/auth 
+ path_url=/auth 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'token=60e2d09e09bd6ff', 'Content-Length': '48'} 
+ body=b'{"username": "admin", "password": "password123"}' 
+ </msg>
+<msg time="2025-08-26T10:36:32.958995" level="INFO">POST Response : url=https://restful-booker.herokuapp.com/auth 
+ status=200, reason=OK 
+ headers={'Content-Length': '27', 'Content-Type': 'application/json; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:33 GMT', 'Etag': 'W/"1b-mhDKD8kMKEw0mO0riQuJ6/E45SI"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=DxqhNTduQVEm3ra0MLZfutrqGkB%2FnKcNnZhlfiTfuuc%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191993"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=DxqhNTduQVEm3ra0MLZfutrqGkB%2FnKcNnZhlfiTfuuc%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191993"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body={"token":"2b5946b96320ce1"} 
+ </msg>
+<msg time="2025-08-26T10:36:32.959329" level="INFO">${response} = &lt;Response [200]&gt;</msg>
+<var>${response}</var>
+<arg>Token</arg>
+<arg>${End_Point}</arg>
+<arg>json=${BODY}</arg>
+<doc>Sends a POST request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.145641" elapsed="0.813765"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>200</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.959762" elapsed="0.000365"/>
+</kw>
+<kw name="Request Should Be Successful" owner="RequestsLibrary">
+<doc>Fails if response status code is a client or server error (4xx, 5xx).</doc>
+<status status="PASS" start="2025-08-26T10:36:32.960395" elapsed="0.000202"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:32.961745" level="INFO">${Token} = 2b5946b96320ce1</msg>
+<var>${Token}</var>
+<arg>${response.json()}[token]</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.960767" elapsed="0.001047"/>
+</kw>
+<kw name="Set Suite Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:32.962476" level="INFO">${Token} = 2b5946b96320ce1</msg>
+<arg>${Token}</arg>
+<doc>Makes a variable available everywhere within the scope of the current suite.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.962099" elapsed="0.000458"/>
+</kw>
+<doc>Token is needed for all post requests so use as a KEY WORD</doc>
+<status status="PASS" start="2025-08-26T10:36:32.143054" elapsed="0.819595"/>
+</kw>
+<kw name="Set Variable" owner="BuiltIn">
+<msg time="2025-08-26T10:36:32.963614" level="INFO">${End_Point} = /booking/2405</msg>
+<var>${End_Point}</var>
+<arg>/booking/${ID}</arg>
+<doc>Returns the given values which can then be assigned to a variables.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.963236" elapsed="0.000434"/>
+</kw>
+<kw name="Set To Dictionary" owner="Collections">
+<arg>${Headers}</arg>
+<arg>Cookie=token=${Token}</arg>
+<doc>Adds the given ``key_value_pairs`` and/or ``items`` to the ``dictionary``.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.964033" elapsed="0.000332"/>
+</kw>
+<kw name="Create Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:32.965086" level="INFO">Creating Session using : alias=del, url=https://restful-booker.herokuapp.com, headers={'Content-Type': 'application/json', 'Accept': 'application/json', 'Cookie': 'token=2b5946b96320ce1'},                     cookies={}, auth=None, timeout=None, proxies=None, verify=True,                     debug=0 </msg>
+<arg>del</arg>
+<arg>${BASE_URL}</arg>
+<arg>headers=${Headers}</arg>
+<arg>verify=${True}</arg>
+<doc>Create Session: create a HTTP session to a server</doc>
+<status status="PASS" start="2025-08-26T10:36:32.964712" elapsed="0.000569"/>
+</kw>
+<kw name="DELETE On Session" owner="RequestsLibrary">
+<msg time="2025-08-26T10:36:33.779040" level="INFO">DELETE Request : url=https://restful-booker.herokuapp.com/booking/2405 
+ path_url=/booking/2405 
+ headers={'User-Agent': 'python-requests/2.32.4', 'Accept-Encoding': 'gzip, deflate', 'Accept': 'application/json', 'Connection': 'keep-alive', 'Content-Type': 'application/json', 'Cookie': 'token=2b5946b96320ce1', 'Content-Length': '0'} 
+ body=None 
+ </msg>
+<msg time="2025-08-26T10:36:33.779372" level="INFO">DELETE Response : url=https://restful-booker.herokuapp.com/booking/2405 
+ status=201, reason=Created 
+ headers={'Content-Length': '7', 'Content-Type': 'text/plain; charset=utf-8', 'Date': 'Tue, 26 Aug 2025 07:06:33 GMT', 'Etag': 'W/"7-rM9AyJuqT6iOan/xHh+AW+7K/T8"', 'Nel': '{"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}', 'Report-To': '{"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=DxqhNTduQVEm3ra0MLZfutrqGkB%2FnKcNnZhlfiTfuuc%3D\\u0026sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add\\u0026ts=1756191993"}],"max_age":3600}', 'Reporting-Endpoints': 'heroku-nel="https://nel.heroku.com/reports?s=DxqhNTduQVEm3ra0MLZfutrqGkB%2FnKcNnZhlfiTfuuc%3D&amp;sid=c46efe9b-d3d2-4a0c-8c76-bfafa16c5add&amp;ts=1756191993"', 'Server': 'Heroku', 'Via': '1.1 heroku-router', 'X-Powered-By': 'Express'} 
+ body=Created 
+ </msg>
+<msg time="2025-08-26T10:36:33.779781" level="INFO">${resp} = &lt;Response [201]&gt;</msg>
+<var>${resp}</var>
+<arg>del</arg>
+<arg>${End_Point}</arg>
+<doc>Sends a DELETE request on a previously created HTTP Session.</doc>
+<status status="PASS" start="2025-08-26T10:36:32.965579" elapsed="0.814297"/>
+</kw>
+<kw name="Status Should Be" owner="RequestsLibrary">
+<arg>201</arg>
+<doc>Fails if response status code is different than the expected.</doc>
+<status status="PASS" start="2025-08-26T10:36:33.781022" elapsed="0.000454"/>
+</kw>
+<doc>Deletes a booking from the API</doc>
+<status status="PASS" start="2025-08-26T10:36:32.142197" elapsed="1.639951"/>
+</test>
+<status status="FAIL" start="2025-08-26T10:35:01.601974" elapsed="92.181964"/>
+</suite>
+<statistics>
+<total>
+<stat pass="5" fail="1" skip="0">All Tests</stat>
+</total>
+<tag>
+<stat pass="1" fail="0" skip="0">createbooking</stat>
+<stat pass="1" fail="0" skip="0">getbooking</stat>
+<stat pass="0" fail="1" skip="0">getIds</stat>
+</tag>
+<suite>
+<stat name="Herokuapp" id="s1" pass="5" fail="1" skip="0">Herokuapp</stat>
+</suite>
+</statistics>
+<errors>
+<msg time="2025-08-26T10:35:23.162453" level="WARN">Retrying (RetryAdapter(total=2, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF4366A270&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)')': /booking</msg>
+<msg time="2025-08-26T10:35:44.391779" level="WARN">Retrying (RetryAdapter(total=1, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF436379D0&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)')': /booking</msg>
+<msg time="2025-08-26T10:36:05.821938" level="WARN">Retrying (RetryAdapter(total=0, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ConnectTimeoutError(&lt;urllib3.connection.HTTPSConnection object at 0x000002AF43637C50&gt;, 'Connection to restful-booker.herokuapp.com timed out. (connect timeout=None)')': /booking</msg>
+</errors>
+</robot>
